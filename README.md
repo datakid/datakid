@@ -8,4 +8,4 @@ Tools for spreadsheets, text and files.
 - [Draw](https://draw-gold.vercel.app) — draws charts from csv, xlsx, parquet or json files
 - [LX Parser](https://lx-parser.vercel.app) — detects headers and layout in inventory sheets
 
-[@nickburser122](https://github.com/nickburser122)
+<sub>[alt](https://github.com/nickburser122)</sub>
