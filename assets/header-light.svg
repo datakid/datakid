@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="t d">
-<title id="t">datakid</title><desc id="d">Web, Windows and Android tools.</desc>
+<title id="t">datakid</title><desc id="d">Software for spreadsheets, text and files.</desc>
 <rect width="1280" height="420" rx="18" fill="#F4F1EA"/>
 <rect x="0.5" y="0.5" width="1279" height="419" rx="17.5" fill="none" stroke="#D8D3C6"/>
 <line x1="832" y1="70" x2="832" y2="386" stroke="#CFC9BA" stroke-width="1" opacity="0.29"/>
@@ -59,5 +59,5 @@
 <rect x="1134.0" y="366" width="74.0" height="7" rx="3.5" fill="#7C786D" opacity="0.95"/>
 <text x="76" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" letter-spacing="2.6" fill="#7C786D">GITHUB.COM/DATAKID</text>
 <text x="70" y="246" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="132" font-weight="500" letter-spacing="-4" fill="#181816">datakid<tspan fill="#B4452B">.</tspan></text>
-<text x="77" y="306" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" letter-spacing="0.2" fill="#6B675C">Web, Windows and Android tools</text>
+<text x="77" y="306" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" letter-spacing="0.2" fill="#6B675C">Software for spreadsheets, text and files</text>
 </svg>

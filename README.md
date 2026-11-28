@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-<img src="assets/hero-light.svg" alt="datakid: web, Windows and Android tools" width="100%">
+<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+<img src="assets/header-light.svg" alt="datakid: software for spreadsheets, text and files" width="100%">
 </picture>
 </p>
 
