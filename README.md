@@ -1,11 +1,11 @@
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-<img src="assets/hero-light.svg" alt="datakid: software for spreadsheets, text and files, and for pharmacy and insurance work" width="100%">
+<img src="assets/hero-light.svg" alt="datakid: web, Windows and Android tools" width="100%">
 </picture>
 </p>
 
-Web, Windows and Android tools. Each entry states what the tool does, what it does not do, and how far it has been checked.
+Each entry states what the tool does, what it does not do, and how far it has been checked.
 
 <p align="center"><a href="#featured">Featured</a> · <a href="#more-tools">More tools</a> · <a href="#everything-else">Everything else</a> · <a href="#how-these-are-built">How these are built</a> · <a href="#elsewhere">Elsewhere</a></p>
 
