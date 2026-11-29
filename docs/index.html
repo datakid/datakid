@@ -47,7 +47,7 @@ footer p{margin:0 0 8px}
 <main class="sheet">
 <header>
 <h1>datakid</h1>
-<p class="lede">Tools for spreadsheets, text and files. They run in the browser, and none uploads a file.</p>
+<p class="lede">Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None uploads a file.</p>
 </header>
 
 <article class="tool">
@@ -137,6 +137,72 @@ footer p{margin:0 0 8px}
 <dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests/parser.test.html</code> passes 111 of 111 in headless Chromium.</dd>
 <dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
 <dt>Source</dt><dd><a href="https://github.com/datakid/lx-parser">datakid/lx-parser</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2><a href="https://github.com/datakid/floe">Floe</a> <span class="host">github.com/datakid/floe</span></h2>
+<p class="what">Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.</p>
+<dl>
+<dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.</dd>
+<dt>Storage</dt><dd>Files in IndexedDB, or in the browser's private storage when large. File handles and recent files in IndexedDB. The project, theme and layout in localStorage.</dd>
+<dt>Limits</dt><dd>Previews of large CSVs decode only the first 4 MB. Integers above 2^53 are exact only when they arrive typed as integers, such as an int64 Parquet column. The <code>floe</code> command line runs on the built-in JavaScript engine; a native one is not built. The Content Security Policy allows <code>'unsafe-eval'</code> because Custom SQL steps use AlaSQL.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>tests.html</code> passes 135 of 135, and <code>tests-ui.html</code> runs to its end with no failure, in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>The desktop installers on a Windows PC. A real phone.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/floe">datakid/floe</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2><a href="https://github.com/datakid/solver-clone">Nadir</a> <span class="host">github.com/datakid/solver-clone</span></h2>
+<p class="what">Solves linear, integer and nonlinear optimisation models, with guided setup and sensitivity analysis.</p>
+<dl>
+<dt>Network</dt><dd>None. The code names no external host.</dd>
+<dt>Storage</dt><dd>The current model, the model library, settings and custom presets in localStorage. A service worker caches the app for offline use.</dd>
+<dt>Limits</dt><dd>The linear solver is single-threaded JavaScript, and about 10,000 rows takes seconds. Nonlinear results are not proven global optima. Sensitivity for integer models holds with the whole-number decisions fixed at their best values, and nonlinear results have no ranging. iOS cannot install the app from a web page directly.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>engine-check.html</code> passes 52 of 52 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd><code>index.html?test</code>, the suite that includes the interface.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/solver-clone">datakid/solver-clone</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2><a href="https://github.com/datakid/pattern-recognition-">Veritas Lens</a> <span class="host">github.com/datakid/pattern-recognition-</span></h2>
+<p class="what">Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.</p>
+<dl>
+<dt>Network</dt><dd>Loads Google Fonts. Files are not uploaded.</dd>
+<dt>Storage</dt><dd>The theme choice in localStorage.</dd>
+<dt>Limits</dt><dd>C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them. Short lists prove little: a rule with k free numbers needs at least k + 3 checks.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>node tests/run.mjs</code> passes 143 of 143.</dd>
+<dt class="gap">Not checked</dt><dd><code>tests/patterns.html</code> in a browser.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/pattern-recognition-">datakid/pattern-recognition-</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2><a href="https://github.com/datakid/contact-flow">Contact Flow</a> <span class="host">github.com/datakid/contact-flow</span></h2>
+<p class="what">Android app that imports and exports phone contacts as vCard, CSV, Excel, Numbers and JSON, with fuzzy search in English, Arabic and Chinese.</p>
+<dl>
+<dt>Network</dt><dd>None. No internet permission is declared, and the app makes no network calls.</dd>
+<dt>Permissions</dt><dd>Read and write contacts. The full edition also reads the call log, only when the Calls tab opens; the lite edition has no call log access.</dd>
+<dt>Storage</dt><dd>The Files library, the undo journal, tags and ignored numbers, on the phone. They are excluded from Google Drive backup.</dd>
+<dt>Limits</dt><dd>An old <code>.xls</code>, a PDF, an image, an empty file and a sheet with no phone or email column are explained, not imported. <code>.numbers</code> is exported as a spreadsheet that Numbers opens, because Apple's native format is undocumented. Reinstalling or restoring a backup starts with an empty library; Move my data exports contacts, tags and ignored numbers in one file.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-14">2026-11-14</time>. The CI run on the current commit passed <code>tool/verify.sh</code>: formatting, <code>flutter analyze --fatal-infos</code>, and <code>flutter test</code> including the performance tests.</dd>
+<dt class="gap">Not checked</dt><dd>The error screen on a device. A run outside CI.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/contact-flow">datakid/contact-flow</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2><a href="https://github.com/datakid/ps-tools-">PS Tools</a> <span class="host">github.com/datakid/ps-tools-</span></h2>
+<p class="what">Windows program, one <code>.exe</code> with no installer, that adds actions to the Explorer right-click menu.</p>
+<dl>
+<dt>Network</dt><dd>Only from actions the user starts. The download-link action fetches the copied address. There is no background process.</dd>
+<dt>Storage</dt><dd><code>%LOCALAPPDATA%\PSTools\</code> holds settings, run history, undo data and the actions folder. Registry keys under <code>HKCU\Software\Classes</code> hold the menu, and the Explorer hidden-files and extensions values change only if used.</dd>
+<dt>Limits</dt><dd>Windows only. The <code>.exe</code> is not code-signed, so SmartScreen may warn on first run. Administrator actions show their script first and need UAC. Recipes chain only actions that finish without a window or a question.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-27">2026-11-27</time>. The CI run on the current commit built the program with the .NET Framework compiler and passed the self-test, the action tests with golden files, the PowerShell 5.1 parse checks and the footprint check. It failed the step "UI Automation scenarios"; the cause is not read.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside CI.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/ps-tools-">datakid/ps-tools-</a></dd>
 </dl>
 </article>
 
