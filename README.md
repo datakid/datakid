@@ -1,7 +1,7 @@
 <a href="https://datakid.github.io/datakid/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/grid-dark.svg">
-<img src="assets/grid-light.svg" alt="A grid of bars; open the interactive version" width="100%">
+<img src="assets/grid-light.svg" alt="A grid of bars. A patch of them lines up as it passes." width="100%">
 </picture>
 </a>
 
