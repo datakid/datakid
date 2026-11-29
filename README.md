@@ -5,7 +5,7 @@
 </picture>
 </a>
 
-Tools for spreadsheets, text and files. Each runs in a browser tab as static files. No file is uploaded.
+Tools for spreadsheets, text and files. They run in the browser, and none uploads a file.
 
 ### [Quoin](https://power-query-manager.vercel.app)
 
@@ -13,7 +13,7 @@ Opens an `.xlsx` or `.xlsm`, shows its Power Query and VBA, runs the queries, an
 
 - Network: none. The Content Security Policy limits requests to the app's own origin.
 - Storage: the theme choice. A service worker caches the app for offline use.
-- Limits: VBA is shown and edited, never run. Of 545 M library entries, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. `.xls`, `.xlsb` and password-protected workbooks are refused.
+- Limits: VBA is shown and edited, never run. Of 545 entries in the M function library, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. `.xls`, `.xlsb` and password-protected workbooks are refused.
 - Checked 2026-11-28: 767 unit tests pass, 5 skipped. The DataMashup of three Excel-saved workbooks rebuilds byte for byte when nothing is edited.
 - Not checked: an edited workbook opened in Excel. Firefox. WebKit. A physical printer.
 - Source: [datakid/Quoin](https://github.com/datakid/Quoin)
@@ -48,6 +48,7 @@ Applies 110 text tools one at a time, or chained into a pipeline that can be sav
 - Storage: the input draft, saved workflows, run history, favourites and preferences.
 - Limits: text only. Input over 256 KB previews on a sample. No streaming for input above about 50 MB. The `script` step runs JavaScript written by the user, in a worker with network APIs removed.
 - Checked 2026-11-28: `tests.html` passes 291 of 291 and `e2e.html` passes 38 of 38 in headless Chromium.
+- Not checked: a run outside headless Chromium.
 - Source: [datakid/Sluice](https://github.com/datakid/Sluice)
 
 ### [Seam](https://seam-pink.vercel.app)
@@ -79,10 +80,11 @@ Reads Arabic and English pharmacy inventory sheets: finds the header row and the
 - Storage: the bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.
 - Limits: no server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in `js/core/config.js`.
 - Checked 2026-11-28: `tests/parser.test.html` passes 111 of 111 in headless Chromium.
+- Not checked: a run outside headless Chromium.
 - Source: [datakid/lx-parser](https://github.com/datakid/lx-parser)
 
 ---
 
 The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.
 
-[All repositories](https://github.com/datakid?tab=repositories) · [nickburser122](https://github.com/nickburser122)
+[All repositories](https://github.com/datakid?tab=repositories) · Second account: [nickburser122](https://github.com/nickburser122)

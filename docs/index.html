@@ -47,7 +47,7 @@ footer p{margin:0 0 8px}
 <main class="sheet">
 <header>
 <h1>datakid</h1>
-<p class="lede">Tools for spreadsheets, text and files. Each runs in a browser tab as static files. No file is uploaded.</p>
+<p class="lede">Tools for spreadsheets, text and files. They run in the browser, and none uploads a file.</p>
 </header>
 
 <article class="tool">
@@ -56,7 +56,7 @@ footer p{margin:0 0 8px}
 <dl>
 <dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin.</dd>
 <dt>Storage</dt><dd>The theme choice. A service worker caches the app for offline use.</dd>
-<dt>Limits</dt><dd>VBA is shown and edited, never run. Of 545 M library entries, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. <code>.xls</code>, <code>.xlsb</code> and password-protected workbooks are refused.</dd>
+<dt>Limits</dt><dd>VBA is shown and edited, never run. Of 545 entries in the M function library, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. <code>.xls</code>, <code>.xlsb</code> and password-protected workbooks are refused.</dd>
 <dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. 767 unit tests pass, 5 skipped. The DataMashup of three Excel-saved workbooks rebuilds byte for byte when nothing is edited.</dd>
 <dt class="gap">Not checked</dt><dd>An edited workbook opened in Excel. Firefox. WebKit. A physical printer.</dd>
 <dt>Source</dt><dd><a href="https://github.com/datakid/Quoin">datakid/Quoin</a></dd>
@@ -97,6 +97,7 @@ footer p{margin:0 0 8px}
 <dt>Storage</dt><dd>The input draft, saved workflows, run history, favourites and preferences.</dd>
 <dt>Limits</dt><dd>Text only. Input over 256 KB previews on a sample. No streaming for input above about 50 MB. The <code>script</code> step runs JavaScript written by the user, in a worker with network APIs removed.</dd>
 <dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests.html</code> passes 291 of 291 and <code>e2e.html</code> passes 38 of 38 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
 <dt>Source</dt><dd><a href="https://github.com/datakid/Sluice">datakid/Sluice</a></dd>
 </dl>
 </article>
@@ -134,13 +135,14 @@ footer p{margin:0 0 8px}
 <dt>Storage</dt><dd>The bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.</dd>
 <dt>Limits</dt><dd>No server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in <code>js/core/config.js</code>.</dd>
 <dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests/parser.test.html</code> passes 111 of 111 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
 <dt>Source</dt><dd><a href="https://github.com/datakid/lx-parser">datakid/lx-parser</a></dd>
 </dl>
 </article>
 
 <footer>
 <p>The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.</p>
-<p><a href="https://github.com/datakid?tab=repositories">All repositories</a> · <a href="https://github.com/nickburser122">nickburser122</a></p>
+<p><a href="https://github.com/datakid?tab=repositories">All repositories</a> · Second account: <a href="https://github.com/nickburser122">nickburser122</a></p>
 </footer>
 </main>
 
