@@ -40,6 +40,17 @@ Turns pasted text or a file into a table, then cleans it in undoable steps that 
 - Not checked: a run outside headless Chromium.
 - Source: [datakid/Weft](https://github.com/datakid/Weft)
 
+### [Floe](https://polars-desktop-demo.vercel.app)
+
+Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.
+
+- Network: none. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.
+- Storage: files in IndexedDB, or in the browser's private storage when large. File handles and recent files in IndexedDB. The project, theme and layout in localStorage.
+- Limits: previews of large CSVs decode only the first 4 MB. Integers above 2^53 are exact only when they arrive typed as integers, such as an int64 Parquet column. The `floe` command line runs on the built-in JavaScript engine; a native one is not built. The Content Security Policy allows `'unsafe-eval'` because Custom SQL steps use AlaSQL.
+- Checked 2026-11-29: `tests.html` passes 135 of 135, and `tests-ui.html` runs to its end with no failure, in headless Chromium.
+- Not checked: the desktop installers on a Windows PC. A real phone.
+- Source: [datakid/floe](https://github.com/datakid/floe)
+
 ### [Sluice](https://text-tools-kohl.vercel.app)
 
 Applies 110 text tools one at a time, or chained into a pipeline that can be saved and run again.
@@ -62,37 +73,16 @@ Repairs damaged `.docx`, `.xlsx` and `.pptx` files, and lists every change and e
 - Not checked: a repaired file opened in Microsoft Office or LibreOffice. Firefox. Safari.
 - Source: [datakid/seam](https://github.com/datakid/seam)
 
-### [Draw](https://draw-gold.vercel.app)
+### [Veritas Lens](https://pattern-recognition-sooty.vercel.app)
 
-Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dashboard.
+Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.
 
-- Network: the libraries are bundled. One that fails to load is fetched from cdn.jsdelivr.net.
-- Storage: the loaded dataset in IndexedDB. The dashboard, saved views and remembered formulas in localStorage.
-- Limits: a share link holds the data in the URL when it is under about 120 KB, and the charts only above that. Column names cannot contain `[` or `]`. Columns that are not formulas cannot be renamed.
-- Checked: nothing. The repository has no tests.
-- Source: [datakid/draw](https://github.com/datakid/draw)
-
-### [LX Parser](https://lx-parser.vercel.app)
-
-Reads Arabic and English pharmacy inventory sheets: finds the header row and the layout, and repairs quantities typed by hand.
-
-- Network: fetches three published Google Sheets from docs.google.com, fonts from fonts.googleapis.com and fonts.gstatic.com, and PapaParse from cdnjs.cloudflare.com.
-- Storage: the bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.
-- Limits: no server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in `js/core/config.js`.
-- Checked 2026-11-28: `tests/parser.test.html` passes 111 of 111 in headless Chromium.
-- Not checked: a run outside headless Chromium.
-- Source: [datakid/lx-parser](https://github.com/datakid/lx-parser)
-
-### [Floe](https://polars-desktop-demo.vercel.app)
-
-Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.
-
-- Network: none. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.
-- Storage: files in IndexedDB, or in the browser's private storage when large. File handles and recent files in IndexedDB. The project, theme and layout in localStorage.
-- Limits: previews of large CSVs decode only the first 4 MB. Integers above 2^53 are exact only when they arrive typed as integers, such as an int64 Parquet column. The `floe` command line runs on the built-in JavaScript engine; a native one is not built. The Content Security Policy allows `'unsafe-eval'` because Custom SQL steps use AlaSQL.
-- Checked 2026-11-29: `tests.html` passes 135 of 135, and `tests-ui.html` runs to its end with no failure, in headless Chromium.
-- Not checked: the desktop installers on a Windows PC. A real phone.
-- Source: [datakid/floe](https://github.com/datakid/floe)
+- Network: loads Google Fonts. Files are not uploaded.
+- Storage: the theme choice in localStorage.
+- Limits: it uses no trained model, so it misses many clean generated images that trained classifiers catch. C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them.
+- Checked 2026-11-29: `node tests/run.mjs` passes 143 of 143.
+- Not checked: `tests/patterns.html` in a browser.
+- Source: [datakid/pattern-recognition-](https://github.com/datakid/pattern-recognition-)
 
 ### [Nadir](https://solver-clone.vercel.app)
 
@@ -105,16 +95,16 @@ Solves linear, integer and nonlinear optimisation models, with guided setup and 
 - Not checked: `index.html?test`, the suite that includes the interface.
 - Source: [datakid/solver-clone](https://github.com/datakid/solver-clone)
 
-### [Veritas Lens](https://pattern-recognition-sooty.vercel.app)
+### [LX Parser](https://lx-parser.vercel.app)
 
-Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.
+Reads Arabic and English pharmacy inventory sheets: finds the header row and the layout, and repairs quantities typed by hand.
 
-- Network: loads Google Fonts. Files are not uploaded.
-- Storage: the theme choice in localStorage.
-- Limits: it uses no trained model, so it misses many clean generated images that trained classifiers catch. C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them.
-- Checked 2026-11-29: `node tests/run.mjs` passes 143 of 143.
-- Not checked: `tests/patterns.html` in a browser.
-- Source: [datakid/pattern-recognition-](https://github.com/datakid/pattern-recognition-)
+- Network: fetches three published Google Sheets from docs.google.com, fonts from fonts.googleapis.com and fonts.gstatic.com, and PapaParse from cdnjs.cloudflare.com.
+- Storage: the bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.
+- Limits: no server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in `js/core/config.js`.
+- Checked 2026-11-28: `tests/parser.test.html` passes 111 of 111 in headless Chromium.
+- Not checked: a run outside headless Chromium.
+- Source: [datakid/lx-parser](https://github.com/datakid/lx-parser)
 
 ### [Contact Flow](https://github.com/datakid/contact-flow)
 
@@ -138,6 +128,16 @@ Windows program, one `.exe` with no installer, that adds actions to the Explorer
 - Checked 2026-11-27: the CI run on the current commit built the program with the .NET Framework compiler and passed the self-test, the action tests with golden files, the PowerShell 5.1 parse checks and the footprint check. It failed the step "UI Automation scenarios"; the cause is not read.
 - Not checked: a run outside CI.
 - Source: [datakid/ps-tools-](https://github.com/datakid/ps-tools-)
+
+### [Draw](https://draw-gold.vercel.app)
+
+Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dashboard.
+
+- Network: the libraries are bundled. One that fails to load is fetched from cdn.jsdelivr.net.
+- Storage: the loaded dataset in IndexedDB. The dashboard, saved views and remembered formulas in localStorage.
+- Limits: a share link holds the data in the URL when it is under about 120 KB, and the charts only above that. Column names cannot contain `[` or `]`. Columns that are not formulas cannot be renamed.
+- Checked: nothing. The repository has no tests.
+- Source: [datakid/draw](https://github.com/datakid/draw)
 
 ---
 
