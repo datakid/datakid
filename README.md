@@ -5,7 +5,7 @@
 </picture>
 </a>
 
-Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None uploads a file.
+Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.
 
 ### [Quoin](https://power-query-manager.vercel.app)
 
@@ -83,7 +83,7 @@ Reads Arabic and English pharmacy inventory sheets: finds the header row and the
 - Not checked: a run outside headless Chromium.
 - Source: [datakid/lx-parser](https://github.com/datakid/lx-parser)
 
-### [Floe](https://github.com/datakid/floe)
+### [Floe](https://polars-desktop-demo.vercel.app)
 
 Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.
 
@@ -94,7 +94,7 @@ Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable step
 - Not checked: the desktop installers on a Windows PC. A real phone.
 - Source: [datakid/floe](https://github.com/datakid/floe)
 
-### [Nadir](https://github.com/datakid/solver-clone)
+### [Nadir](https://solver-clone.vercel.app)
 
 Solves linear, integer and nonlinear optimisation models, with guided setup and sensitivity analysis.
 
@@ -105,13 +105,13 @@ Solves linear, integer and nonlinear optimisation models, with guided setup and 
 - Not checked: `index.html?test`, the suite that includes the interface.
 - Source: [datakid/solver-clone](https://github.com/datakid/solver-clone)
 
-### [Veritas Lens](https://github.com/datakid/pattern-recognition-)
+### [Veritas Lens](https://pattern-recognition-sooty.vercel.app)
 
 Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.
 
 - Network: loads Google Fonts. Files are not uploaded.
 - Storage: the theme choice in localStorage.
-- Limits: C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them. Short lists prove little: a rule with k free numbers needs at least k + 3 checks.
+- Limits: it uses no trained model, so it misses many clean generated images that trained classifiers catch. C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them.
 - Checked 2026-11-29: `node tests/run.mjs` passes 143 of 143.
 - Not checked: `tests/patterns.html` in a browser.
 - Source: [datakid/pattern-recognition-](https://github.com/datakid/pattern-recognition-)
