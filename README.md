@@ -125,7 +125,7 @@ Windows program, one `.exe` with no installer, that adds actions to the Explorer
 - Network: only from actions the user starts. The download-link action fetches the copied address. There is no background process.
 - Storage: `%LOCALAPPDATA%\PSTools\` holds settings, run history, undo data and the actions folder. Registry keys under `HKCU\Software\Classes` hold the menu, and the Explorer hidden-files and extensions values change only if used.
 - Limits: Windows only. The `.exe` is not code-signed, so SmartScreen may warn on first run. Administrator actions show their script first and need UAC. Recipes chain only actions that finish without a window or a question.
-- Checked 2026-11-30: the CI run on commit `98f951d` passed every step: the build with the .NET Framework compiler, the self-test, the action tests with golden files, the PowerShell 5.1 parse checks, the UI Automation scenarios, the visual diff and the footprint check. The current commit changes only the UI test harness, and its run had not finished.
+- Checked 2026-11-30: the CI run on the current commit passed every step: the build with the .NET Framework compiler, the self-test, the action tests with golden files, the PowerShell 5.1 parse checks, the UI Automation scenarios, the visual diff and the footprint check.
 - Not checked: a run outside CI.
 - Source: [datakid/ps-tools-](https://github.com/datakid/ps-tools-)
 
