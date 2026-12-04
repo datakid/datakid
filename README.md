@@ -139,6 +139,16 @@ Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dash
 - Checked: nothing. The repository has no tests.
 - Source: [datakid/draw](https://github.com/datakid/draw)
 
+### [Perfect Cell](https://github.com/datakid/perfect-cell)
+
+An offline, single-file solver that reads plain lines: equations, goals and limits in, answers out.
+
+- Network: none stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.
+- Storage: the original editor keeps its data in browser-local keys `pc.sheet`, `pc.prev`, `pc.theme` and `pc.skin`; the draft does not change those keys, migrate data or publish the site. The draft preview does not use browser storage.
+- Limits: the `draft/` folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. `solveSheet` needs Node 20+. Known gaps: `x(y+1)` is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing `0`, and root bounds must be dyadic, so `x between 0.1 and 2` is unsupported.
+- Checked: nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run for it, and nothing was deployed.
+- Source: [datakid/perfect-cell](https://github.com/datakid/perfect-cell)
+
 ---
 
 The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.
