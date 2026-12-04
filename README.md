@@ -1,7 +1,7 @@
 <a href="https://datakid.github.io/datakid/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/grid-dark.svg">
-<img src="assets/grid-light.svg" alt="A grid of bars. A patch of them lines up as it passes." width="100%">
+<img src="assets/grid-light.svg" alt="A grid of bars, one patch of them aligned." width="100%">
 </picture>
 </a>
 
@@ -141,12 +141,12 @@ Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dash
 
 ### [Perfect Cell](https://github.com/datakid/perfect-cell)
 
-An offline, single-file solver that reads plain lines: equations, goals and limits in, answers out.
+Offline, single-file solver for equations, goals and limits written as plain lines.
 
 - Network: none stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.
-- Storage: the original editor keeps its data in browser-local keys `pc.sheet`, `pc.prev`, `pc.theme` and `pc.skin`; the draft does not change those keys, migrate data or publish the site. The draft preview does not use browser storage.
+- Storage: the original editor keeps its data under the browser keys `pc.sheet`, `pc.prev`, `pc.theme` and `pc.skin`. The draft neither changes those keys nor migrates data, and its preview uses no browser storage.
 - Limits: the `draft/` folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. `solveSheet` needs Node 20+. Known gaps: `x(y+1)` is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing `0`, and root bounds must be dyadic, so `x between 0.1 and 2` is unsupported.
-- Checked: nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run for it, and nothing was deployed.
+- Checked: nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run, and nothing was deployed.
 - Source: [datakid/perfect-cell](https://github.com/datakid/perfect-cell)
 
 ---

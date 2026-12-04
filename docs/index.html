@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>datakid</title>
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='14' height='4' rx='2' fill='%23B4452B'/%3E%3Crect x='10' y='16' width='18' height='4' rx='2' fill='%237C786D'/%3E%3Crect x='6' y='23' width='12' height='4' rx='2' fill='%237C786D'/%3E%3C/svg%3E">
 <style>
@@ -11,10 +13,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--bar:#8B877C;--ink:#ECE8DE;--acc:#E0714F;--mut:#A8A498;--rule:rgba(236,232,222,.16)}}
 :root[data-theme="dark"]{--bg:#121211;--bar:#8B877C;--ink:#ECE8DE;--acc:#E0714F;--mut:#A8A498;--rule:rgba(236,232,222,.16)}
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:44px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+::selection{background:var(--acc);color:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 
-/* The field. Phone: a band above the text. Wide: fixed beside it. */
 canvas{position:absolute;top:0;left:0;width:100%;height:190px;display:block;touch-action:pan-y}
 .sheet{max-width:680px;margin:0 auto;padding:214px 22px 72px}
 @media (min-width:900px){
@@ -22,23 +25,28 @@ canvas{position:fixed;left:var(--sheet);width:calc(100% - var(--sheet));height:1
 .sheet{width:var(--sheet);max-width:none;margin:0;padding:72px 44px 120px clamp(28px,6vw,88px)}
 }
 
-h1{margin:0 0 14px;font:400 13px/1.6 var(--mono);color:var(--mut)}
-.lede{margin:0 0 44px;font-size:clamp(22px,2.4vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
-.tool{padding:28px 0 30px;border-top:1px solid var(--rule)}
-h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;font-size:22px;line-height:1.3;font-weight:600}
-.host{font:400 12px/1.6 var(--mono);color:var(--mut);overflow-wrap:anywhere}
-.what{margin:6px 0 0;font-size:17px;line-height:1.5}
-dl{display:grid;grid-template-columns:6.5rem 1fr;gap:7px 16px;margin:16px 0 0;font-size:14.5px;line-height:1.5}
-dt{font:12px/1.82 var(--mono);color:var(--mut)}
+h1{margin:0 0 18px;font:400 12.5px/1.6 var(--mono);letter-spacing:.02em;color:var(--mut)}
+.lede{margin:0;font-size:clamp(21px,2.1vw,26px);line-height:1.36;font-weight:400;letter-spacing:-.014em;text-wrap:balance}
+.index{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 52px;font-size:13.5px}
+.index a{color:var(--mut);text-decoration-line:none}
+.tool{padding:34px 0 36px;border-top:1px solid var(--rule)}
+h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.012em}
+h2 a{text-decoration-line:none}
+h2 a:hover{text-decoration-line:underline}
+h2:target a{color:var(--acc)}
+.host{margin-left:auto;font:400 11.5px/1.6 var(--mono);color:var(--mut);overflow-wrap:anywhere}
+.what{margin:8px 0 0;font-size:16px;line-height:1.55;text-wrap:pretty}
+dl{display:grid;grid-template-columns:6.25rem 1fr;gap:6px 18px;margin:18px 0 0;font-size:14px;line-height:1.55}
+dt{font:11.5px/1.89 var(--mono);color:var(--mut)}
 dt.gap{color:var(--acc)}
-dd{margin:0}
+dd{margin:0;text-wrap:pretty}
 code{font:.92em var(--mono)}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--acc)}
 a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-footer{padding-top:26px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--mut)}
+footer{padding-top:30px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--mut)}
 footer p{margin:0 0 8px}
-@media (max-width:520px){dl{display:block}dt{margin-top:10px}}
+@media (max-width:520px){dl{display:block}dt{margin-top:10px}.host{margin-left:0}}
 </style>
 </head>
 <body>
@@ -48,10 +56,25 @@ footer p{margin:0 0 8px}
 <header>
 <h1>datakid</h1>
 <p class="lede">Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.</p>
+<nav class="index" aria-label="Tools">
+<a href="#quoin">Quoin</a>
+<a href="#duckbench">Duckbench</a>
+<a href="#weft">Weft</a>
+<a href="#floe">Floe</a>
+<a href="#sluice">Sluice</a>
+<a href="#seam">Seam</a>
+<a href="#veritas-lens">Veritas Lens</a>
+<a href="#nadir">Nadir</a>
+<a href="#lx-parser">LX Parser</a>
+<a href="#contact-flow">Contact Flow</a>
+<a href="#ps-tools">PS Tools</a>
+<a href="#draw">Draw</a>
+<a href="#perfect-cell">Perfect Cell</a>
+</nav>
 </header>
 
 <article class="tool">
-<h2><a href="https://power-query-manager.vercel.app">Quoin</a> <span class="host">power-query-manager.vercel.app</span></h2>
+<h2 id="quoin"><a href="https://power-query-manager.vercel.app">Quoin</a> <span class="host">power-query-manager.vercel.app</span></h2>
 <p class="what">Opens an <code>.xlsx</code> or <code>.xlsm</code>, shows its Power Query and VBA, runs the queries, and saves a workbook that differs only where it was edited.</p>
 <dl>
 <dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin.</dd>
@@ -64,7 +87,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://duckbench2.vercel.app">Duckbench</a> <span class="host">duckbench2.vercel.app</span></h2>
+<h2 id="duckbench"><a href="https://duckbench2.vercel.app">Duckbench</a> <span class="host">duckbench2.vercel.app</span></h2>
 <p class="what">Cleans, reshapes, joins and exports CSV, Excel, JSON and Parquet files, by visual steps or SQL.</p>
 <dl>
 <dt>Network</dt><dd>Loads DuckDB-WASM and the Parquet libraries from cdn.jsdelivr.net. Opening an Excel file with DuckDB also loads its Excel extension from extensions.duckdb.org. No file data is sent.</dd>
@@ -77,7 +100,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://data-cleaner-coral.vercel.app">Weft</a> <span class="host">data-cleaner-coral.vercel.app</span></h2>
+<h2 id="weft"><a href="https://data-cleaner-coral.vercel.app">Weft</a> <span class="host">data-cleaner-coral.vercel.app</span></h2>
 <p class="what">Turns pasted text or a file into a table, then cleans it in undoable steps that save as a recipe.</p>
 <dl>
 <dt>Network</dt><dd>None. The Content Security Policy sets <code>connect-src 'none'</code>.</dd>
@@ -90,7 +113,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://polars-desktop-demo.vercel.app">Floe</a> <span class="host">polars-desktop-demo.vercel.app</span></h2>
+<h2 id="floe"><a href="https://polars-desktop-demo.vercel.app">Floe</a> <span class="host">polars-desktop-demo.vercel.app</span></h2>
 <p class="what">Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.</p>
 <dl>
 <dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.</dd>
@@ -103,7 +126,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://text-tools-kohl.vercel.app">Sluice</a> <span class="host">text-tools-kohl.vercel.app</span></h2>
+<h2 id="sluice"><a href="https://text-tools-kohl.vercel.app">Sluice</a> <span class="host">text-tools-kohl.vercel.app</span></h2>
 <p class="what">Applies 110 text tools one at a time, or chained into a pipeline that can be saved and run again.</p>
 <dl>
 <dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin.</dd>
@@ -116,7 +139,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://seam-pink.vercel.app">Seam</a> <span class="host">seam-pink.vercel.app</span></h2>
+<h2 id="seam"><a href="https://seam-pink.vercel.app">Seam</a> <span class="host">seam-pink.vercel.app</span></h2>
 <p class="what">Repairs damaged <code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files, and lists every change and every loss.</p>
 <dl>
 <dt>Network</dt><dd>None. The fonts and the one library are files in the repository.</dd>
@@ -129,7 +152,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://pattern-recognition-sooty.vercel.app">Veritas Lens</a> <span class="host">pattern-recognition-sooty.vercel.app</span></h2>
+<h2 id="veritas-lens"><a href="https://pattern-recognition-sooty.vercel.app">Veritas Lens</a> <span class="host">pattern-recognition-sooty.vercel.app</span></h2>
 <p class="what">Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.</p>
 <dl>
 <dt>Network</dt><dd>Loads Google Fonts. Files are not uploaded.</dd>
@@ -142,7 +165,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://solver-clone.vercel.app">Nadir</a> <span class="host">solver-clone.vercel.app</span></h2>
+<h2 id="nadir"><a href="https://solver-clone.vercel.app">Nadir</a> <span class="host">solver-clone.vercel.app</span></h2>
 <p class="what">Solves linear, integer and nonlinear optimisation models, with guided setup and sensitivity analysis.</p>
 <dl>
 <dt>Network</dt><dd>None. The code names no external host.</dd>
@@ -155,7 +178,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://lx-parser.vercel.app">LX Parser</a> <span class="host">lx-parser.vercel.app</span></h2>
+<h2 id="lx-parser"><a href="https://lx-parser.vercel.app">LX Parser</a> <span class="host">lx-parser.vercel.app</span></h2>
 <p class="what">Reads Arabic and English pharmacy inventory sheets: finds the header row and the layout, and repairs quantities typed by hand.</p>
 <dl>
 <dt>Network</dt><dd>Fetches three published Google Sheets from docs.google.com, fonts from fonts.googleapis.com and fonts.gstatic.com, and PapaParse from cdnjs.cloudflare.com.</dd>
@@ -168,7 +191,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://github.com/datakid/contact-flow">Contact Flow</a> <span class="host">github.com/datakid/contact-flow</span></h2>
+<h2 id="contact-flow"><a href="https://github.com/datakid/contact-flow">Contact Flow</a> <span class="host">github.com/datakid/contact-flow</span></h2>
 <p class="what">Android app that imports and exports phone contacts as vCard, CSV, Excel, Numbers and JSON, with fuzzy search in English, Arabic and Chinese.</p>
 <dl>
 <dt>Network</dt><dd>None. No internet permission is declared, and the app makes no network calls.</dd>
@@ -182,7 +205,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://github.com/datakid/ps-tools-">PS Tools</a> <span class="host">github.com/datakid/ps-tools-</span></h2>
+<h2 id="ps-tools"><a href="https://github.com/datakid/ps-tools-">PS Tools</a> <span class="host">github.com/datakid/ps-tools-</span></h2>
 <p class="what">Windows program, one <code>.exe</code> with no installer, that adds actions to the Explorer right-click menu.</p>
 <dl>
 <dt>Network</dt><dd>Only from actions the user starts. The download-link action fetches the copied address. There is no background process.</dd>
@@ -195,7 +218,7 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://draw-gold.vercel.app">Draw</a> <span class="host">draw-gold.vercel.app</span></h2>
+<h2 id="draw"><a href="https://draw-gold.vercel.app">Draw</a> <span class="host">draw-gold.vercel.app</span></h2>
 <p class="what">Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dashboard.</p>
 <dl>
 <dt>Network</dt><dd>The libraries are bundled. One that fails to load is fetched from cdn.jsdelivr.net.</dd>
@@ -207,11 +230,11 @@ footer p{margin:0 0 8px}
 </article>
 
 <article class="tool">
-<h2><a href="https://github.com/datakid/perfect-cell">Perfect Cell</a> <span class="host">github.com/datakid/perfect-cell</span></h2>
-<p class="what">An offline, single-file solver that reads plain lines: equations, goals and limits in, answers out.</p>
+<h2 id="perfect-cell"><a href="https://github.com/datakid/perfect-cell">Perfect Cell</a> <span class="host">github.com/datakid/perfect-cell</span></h2>
+<p class="what">Offline, single-file solver for equations, goals and limits written as plain lines.</p>
 <dl>
 <dt>Network</dt><dd>None stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.</dd>
-<dt>Storage</dt><dd>The original editor keeps its data in browser-local keys <code>pc.sheet</code>, <code>pc.prev</code>, <code>pc.theme</code> and <code>pc.skin</code>; the draft does not change those keys, migrate data or publish the site. The draft preview does not use browser storage.</dd>
+<dt>Storage</dt><dd>The original editor keeps its data under the browser keys <code>pc.sheet</code>, <code>pc.prev</code>, <code>pc.theme</code> and <code>pc.skin</code>. The draft neither changes those keys nor migrates data, and its preview uses no browser storage.</dd>
 <dt>Limits</dt><dd>The <code>draft/</code> folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. <code>solveSheet</code> needs Node 20+. Known gaps: <code>x(y+1)</code> is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing <code>0</code>, and root bounds must be dyadic, so <code>x between 0.1 and 2</code> is unsupported.</dd>
 <dt class="gap">Checked</dt><dd>Nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run, and nothing was deployed.</dd>
 <dt>Source</dt><dd><a href="https://github.com/datakid/perfect-cell">datakid/perfect-cell</a></dd>
@@ -229,7 +252,7 @@ footer p{margin:0 0 8px}
 var cv=document.getElementById('field'),cx=cv.getContext('2d');
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var dm=matchMedia('(prefers-color-scheme: dark)');
-var IDLE=true; /* false: the field stays untidy until a pointer or keyboard focus arrives */
+var IDLE=true;
 var W=0,H=0,bars=[],C={},R=110;
 var px=0,py=0,lx=0,ly=0,glow=0,active=false,running=false,seen=true,placed=false;
 function rnd(a,b){return a+Math.random()*(b-a)}
@@ -298,7 +321,6 @@ pill(x,b.y,w,b.h);
 }
 cx.globalAlpha=1;
 }
-/* Where order lands, in priority: the pointer, a fixed patch under reduced motion, a slow drift. */
 function frame(now){
 running=false;
 if(document.hidden||!seen||!W)return;
@@ -329,7 +351,6 @@ if(moving){running=true;requestAnimationFrame(frame)}
 function kick(){
 if(!running){running=true;requestAnimationFrame(frame)}
 }
-/* The pointer counts anywhere level with the field. Over the text it is carried to the field's near edge. */
 function point(e){
 var r=cv.getBoundingClientRect(),y=e.clientY-r.top;
 if(y<0||y>r.height){off();return}
