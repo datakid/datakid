@@ -206,6 +206,18 @@ footer p{margin:0 0 8px}
 </dl>
 </article>
 
+<article class="tool">
+<h2><a href="https://github.com/datakid/perfect-cell">Perfect Cell</a> <span class="host">github.com/datakid/perfect-cell</span></h2>
+<p class="what">An offline, single-file solver that reads plain lines: equations, goals and limits in, answers out.</p>
+<dl>
+<dt>Network</dt><dd>None stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.</dd>
+<dt>Storage</dt><dd>The original editor keeps its data in browser-local keys <code>pc.sheet</code>, <code>pc.prev</code>, <code>pc.theme</code> and <code>pc.skin</code>; the draft does not change those keys, migrate data or publish the site. The draft preview does not use browser storage.</dd>
+<dt>Limits</dt><dd>The <code>draft/</code> folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. <code>solveSheet</code> needs Node 20+. Known gaps: <code>x(y+1)</code> is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing <code>0</code>, and root bounds must be dyadic, so <code>x between 0.1 and 2</code> is unsupported.</dd>
+<dt class="gap">Checked</dt><dd>Nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run, and nothing was deployed.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/perfect-cell">datakid/perfect-cell</a></dd>
+</dl>
+</article>
+
 <footer>
 <p>The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.</p>
 <p><a href="https://github.com/datakid?tab=repositories">All repositories</a> · Second account: <a href="https://github.com/nickburser122">nickburser122</a></p>
