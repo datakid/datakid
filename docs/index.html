@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>datakid</title>
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='14' height='4' rx='2' fill='%23B4452B'/%3E%3Crect x='10' y='16' width='18' height='4' rx='2' fill='%237C786D'/%3E%3Crect x='6' y='23' width='12' height='4' rx='2' fill='%237C786D'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F4F1EA;--bar:#7C786D;--ink:#181816;--acc:#B4452B;--mut:#5E5A51;--rule:rgba(24,24,22,.14);--sheet:clamp(480px,52vw,760px);--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--bar:#8B877C;--ink:#ECE8DE;--acc:#E0714F;--mut:#A8A498;--rule:rgba(236,232,222,.16)}}
+:root[data-theme="dark"]{--bg:#121211;--bar:#8B877C;--ink:#ECE8DE;--acc:#E0714F;--mut:#A8A498;--rule:rgba(236,232,222,.16)}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:44px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+::selection{background:var(--acc);color:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+canvas{position:absolute;top:0;left:0;width:100%;height:190px;display:block;touch-action:pan-y}
+.sheet{max-width:680px;margin:0 auto;padding:214px 22px 72px}
+@media (min-width:900px){
+canvas{position:fixed;left:var(--sheet);width:calc(100% - var(--sheet));height:100%}
+.sheet{width:var(--sheet);max-width:none;margin:0;padding:72px 44px 120px clamp(28px,6vw,88px)}
+}
+
+h1{margin:0 0 18px;font:400 12.5px/1.6 var(--mono);letter-spacing:.02em;color:var(--mut)}
+.lede{margin:0;font-size:clamp(21px,2.1vw,26px);line-height:1.36;font-weight:400;letter-spacing:-.014em;text-wrap:balance}
+.index{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 52px;font-size:13.5px}
+.index a{color:var(--mut);text-decoration-line:none}
+.tool{padding:34px 0 36px;border-top:1px solid var(--rule)}
+h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.012em}
+h2 a{text-decoration-line:none}
+h2 a:hover{text-decoration-line:underline}
+h2:target a{color:var(--acc)}
+.host{margin-left:auto;font:400 11.5px/1.6 var(--mono);color:var(--mut);overflow-wrap:anywhere}
+.what{margin:8px 0 0;font-size:16px;line-height:1.55;text-wrap:pretty}
+dl{display:grid;grid-template-columns:6.25rem 1fr;gap:6px 18px;margin:18px 0 0;font-size:14px;line-height:1.55}
+dt{font:11.5px/1.89 var(--mono);color:var(--mut)}
+dt.gap{color:var(--acc)}
+dd{margin:0;text-wrap:pretty}
+code{font:.92em var(--mono)}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+footer{padding-top:30px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--mut)}
+footer p{margin:0 0 8px}
+@media (max-width:520px){dl{display:block}dt{margin-top:10px}.host{margin-left:0}}
+@media screen {
+.sheet{width:100%;max-width:1200px;margin:auto;padding:clamp(12px,3vw,42px) clamp(16px,4vw,54px) 70px}
+#field{position:relative;left:0;display:block;width:100%;height:150px;mask-image:linear-gradient(transparent,#000)}
+h1{margin:0 0 clamp(26px,4vw,54px);aspect-ratio:4;background:center/contain no-repeat url(cover-light.svg);color:transparent;font-size:1px;border:1px solid var(--rule)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1{background-image:url(cover-dark.svg)}}
+:root[data-theme=dark] h1{background-image:url(cover-dark.svg)}
+.lede{max-width:29em;font-size:clamp(24px,3.35vw,46px);line-height:1.16;letter-spacing:-.03em;text-wrap:pretty}
+.top .lede{font-size:clamp(28px,4.1vw,56px);max-width:21em}
+.top .lede:first-letter{color:var(--acc)}
+.rail a{font-size:14px;padding-block:7px}
+.rail a[aria-current],.rail a:hover,.rail a:before{color:var(--acc)}
+.head::before{font-size:20px;color:var(--acc)}
+.head{grid-template-columns:3rem minmax(0,1fr) auto}
+.what{margin-left:0;font-size:clamp(19px,2.1vw,24px);line-height:1.35;letter-spacing:-.015em}
+.head+.what{margin-left:calc(3rem + var(--gut))}
+h2{letter-spacing:-.045em;font-size:clamp(33px,4vw,52px);line-height:1.15}
+h2 a:after{content:'';display:inline-block;margin-left:.35em;width:.45em;height:.45em;vertical-align:.24em;background:linear-gradient(135deg,transparent 45%,var(--acc) 46% 56%,transparent 57%);border-top:.047em solid var(--acc);border-right:.047em solid var(--acc);transition:transform .2s}
+h2 a:hover:after{transform:translate(12%,-12%)}
+code{overflow-wrap:anywhere;background:var(--rule);padding:.06em .18em}
+.host{font-size:12px}
+.index{margin:40px 0 65px;gap:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.index a{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px;font:14px var(--mono);color:var(--ink);transition:background .2s,color .2s}
+.index a:hover,.index a:focus-visible{background:var(--acc);color:var(--bg)}
+.sheet:has(.index) .tool{border-top:2px solid var(--ink);padding:42px 0 70px}
+.sheet:has(.index) h2{display:block}
+.sheet:has(.index) .host{display:block;margin:12px 0 26px;color:var(--acc)}
+.index~article dl,.sheet:has(.index) dl{margin:0;font-size:15px;gap:0;grid-template-columns:7.5rem minmax(0,1fr)}
+.sheet:has(.index) :is(dt,dd){padding:15px 0;border-top:1px solid var(--rule)}
+.sheet:has(.index) dt{font-weight:bold}
+@media(min-width:900px){.sheet:has(.index) .tool{display:grid;grid-template-columns:35% 1fr;gap:0 6%;align-items:start;grid-template-rows:auto 1fr}.sheet:has(.index) dl{grid-area:1/2/3/3}.sheet:has(.index) .what{font-size:20px}}
+@media(max-width:899px){.sheet:has(.index) dl{margin-top:28px}}
+@media(max-width:640px){.head{grid-template-columns:1fr}.head+.what{margin-left:0}.index{grid-template-columns:repeat(2,1fr)}.index a{padding:11px;font-size:13px}.sheet:has(.index) dl{display:block}.sheet:has(.index) dt{padding:11px 0 0;color:var(--acc)}.sheet:has(.index) dd{padding:5px 0 12px;border:none}.host{display:block;max-width:100%}.tool{overflow-wrap:anywhere}}
+}
+</style>
+</head>
+<body>
+
+
+<main class="sheet">
+<header>
+<h1>datakid</h1>
+<p class="lede">Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.</p>
+<nav class="index" aria-label="Tools">
+<a href="#quoin">Quoin</a>
+<a href="#duckbench">Duckbench</a>
+<a href="#weft">Weft</a>
+<a href="#floe">Floe</a>
+<a href="#sluice">Sluice</a>
+<a href="#seam">Seam</a>
+<a href="#veritas-lens">Veritas Lens</a>
+<a href="#nadir">Nadir</a>
+<a href="#lx-parser">LX Parser</a>
+<a href="#contact-flow">Contact Flow</a>
+<a href="#ps-tools">PS Tools</a>
+<a href="#draw">Draw</a>
+<a href="#perfect-cell">Perfect Cell</a>
+</nav>
+</header>
+
+<article class="tool">
+<h2 id="quoin"><a href="https://power-query-manager.vercel.app">Quoin</a> <span class="host">power-query-manager.vercel.app</span></h2>
+<p class="what">Opens an <code>.xlsx</code> or <code>.xlsm</code>, shows its Power Query and VBA, runs the queries, and saves a workbook that differs only where it was edited.</p>
+<dl>
+<dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin.</dd>
+<dt>Storage</dt><dd>The theme choice. A service worker caches the app for offline use.</dd>
+<dt>Limits</dt><dd>VBA is shown and edited, never run. Of 545 entries in the M function library, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. <code>.xls</code>, <code>.xlsb</code> and password-protected workbooks are refused.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. 767 unit tests pass, 5 skipped. The DataMashup of three Excel-saved workbooks rebuilds byte for byte when nothing is edited.</dd>
+<dt class="gap">Not checked</dt><dd>An edited workbook opened in Excel. Firefox. WebKit. A physical printer.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/Quoin">datakid/Quoin</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="duckbench"><a href="https://duckbench2.vercel.app">Duckbench</a> <span class="host">duckbench2.vercel.app</span></h2>
+<p class="what">Cleans, reshapes, joins and exports CSV, Excel, JSON and Parquet files, by visual steps or SQL.</p>
+<dl>
+<dt>Network</dt><dd>Loads DuckDB-WASM and the Parquet libraries from cdn.jsdelivr.net. Opening an Excel file with DuckDB also loads its Excel extension from extensions.duckdb.org. No file data is sent.</dd>
+<dt>Storage</dt><dd>The session and small files in IndexedDB. Preferences in localStorage. Large files as file handles in Chromium, or as copies in the browser's private storage in Firefox and Safari.</dd>
+<dt>Limits</dt><dd>On a file opened with DuckDB, a step with no exact SQL translation runs on the first 1,000,000 rows and is marked <code>preview</code>. <code>.xls</code> and <code>.ods</code> are import only. A share link carries the steps, including column names and values typed into them.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests.html</code> passes 148 of 148 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd><code>parity.html</code>, which compares the SQL translation with the JavaScript engine. A file over 1 GiB.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/duckbench-2">datakid/duckbench-2</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="weft"><a href="https://data-cleaner-coral.vercel.app">Weft</a> <span class="host">data-cleaner-coral.vercel.app</span></h2>
+<p class="what">Turns pasted text or a file into a table, then cleans it in undoable steps that save as a recipe.</p>
+<dl>
+<dt>Network</dt><dd>None. The Content Security Policy sets <code>connect-src 'none'</code>.</dd>
+<dt>Storage</dt><dd>The recipe, saved recipes and settings. The data itself only when "Remember my data" is on, up to 50 MB.</dd>
+<dt>Limits</dt><dd>The format is guessed by 16 detectors, and other readings are offered when the guess is wrong. Column filters reset when the page is reloaded. A formula is one line.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests.html</code> passes 1,137 of 1,137 and <code>ui-test.html</code> passes 354 of 354 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/Weft">datakid/Weft</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="floe"><a href="https://polars-desktop-demo.vercel.app">Floe</a> <span class="host">polars-desktop-demo.vercel.app</span></h2>
+<p class="what">Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.</p>
+<dl>
+<dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.</dd>
+<dt>Storage</dt><dd>Files in IndexedDB, or in the browser's private storage when large. File handles and recent files in IndexedDB. The project, theme and layout in localStorage.</dd>
+<dt>Limits</dt><dd>Previews of large CSVs decode only the first 4 MB. Integers above 2^53 are exact only when they arrive typed as integers, such as an int64 Parquet column. The <code>floe</code> command line runs on the built-in JavaScript engine; a native one is not built. The Content Security Policy allows <code>'unsafe-eval'</code> because Custom SQL steps use AlaSQL.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>tests.html</code> passes 135 of 135, and <code>tests-ui.html</code> runs to its end with no failure, in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>The desktop installers on a Windows PC. A real phone.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/floe">datakid/floe</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="sluice"><a href="https://text-tools-kohl.vercel.app">Sluice</a> <span class="host">text-tools-kohl.vercel.app</span></h2>
+<p class="what">Applies 110 text tools one at a time, or chained into a pipeline that can be saved and run again.</p>
+<dl>
+<dt>Network</dt><dd>None. The Content Security Policy limits requests to the app's own origin.</dd>
+<dt>Storage</dt><dd>The input draft, saved workflows, run history, favourites and preferences.</dd>
+<dt>Limits</dt><dd>Text only. Input over 256 KB previews on a sample. No streaming for input above about 50 MB. The <code>script</code> step runs JavaScript written by the user, in a worker with network APIs removed.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests.html</code> passes 291 of 291 and <code>e2e.html</code> passes 38 of 38 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/Sluice">datakid/Sluice</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="seam"><a href="https://seam-pink.vercel.app">Seam</a> <span class="host">seam-pink.vercel.app</span></h2>
+<p class="what">Repairs damaged <code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files, and lists every change and every loss.</p>
+<dl>
+<dt>Network</dt><dd>None. The fonts and the one library are files in the repository.</dd>
+<dt>Storage</dt><dd>The theme choice. No file contents.</dd>
+<dt>Limits</dt><dd>Password-protected, older binary (<code>.doc</code>, <code>.xls</code>, <code>.ppt</code>), PDF and RTF files are identified and explained, not repaired. "Repaired" means the output passed Seam's own structural checks. Up to 50 files of 200 MB each.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. The page at <code>/tests/</code> passes 243 of 243 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A repaired file opened in Microsoft Office or LibreOffice. Firefox. Safari.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/seam">datakid/seam</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="veritas-lens"><a href="https://pattern-recognition-sooty.vercel.app">Veritas Lens</a> <span class="host">pattern-recognition-sooty.vercel.app</span></h2>
+<p class="what">Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.</p>
+<dl>
+<dt>Network</dt><dd>Loads Google Fonts. Files are not uploaded.</dd>
+<dt>Storage</dt><dd>The theme choice in localStorage.</dd>
+<dt>Limits</dt><dd>It uses no trained model, so it misses many clean generated images that trained classifiers catch. C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>node tests/run.mjs</code> passes 143 of 143.</dd>
+<dt class="gap">Not checked</dt><dd><code>tests/patterns.html</code> in a browser.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/pattern-recognition-">datakid/pattern-recognition-</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="nadir"><a href="https://solver-clone.vercel.app">Nadir</a> <span class="host">solver-clone.vercel.app</span></h2>
+<p class="what">Solves linear, integer and nonlinear optimisation models, with guided setup and sensitivity analysis.</p>
+<dl>
+<dt>Network</dt><dd>None. The code names no external host.</dd>
+<dt>Storage</dt><dd>The current model, the model library, settings and custom presets in localStorage. A service worker caches the app for offline use.</dd>
+<dt>Limits</dt><dd>The linear solver is single-threaded JavaScript, and about 10,000 rows takes seconds. Nonlinear results are not proven global optima. Sensitivity for integer models holds with the whole-number decisions fixed at their best values, and nonlinear results have no ranging. iOS cannot install the app from a web page directly.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-29">2026-11-29</time>. <code>engine-check.html</code> passes 52 of 52 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd><code>index.html?test</code>, the suite that includes the interface.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/solver-clone">datakid/solver-clone</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="lx-parser"><a href="https://lx-parser.vercel.app">LX Parser</a> <span class="host">lx-parser.vercel.app</span></h2>
+<p class="what">Reads Arabic and English pharmacy inventory sheets: finds the header row and the layout, and repairs quantities typed by hand.</p>
+<dl>
+<dt>Network</dt><dd>Fetches three published Google Sheets from docs.google.com, fonts from fonts.googleapis.com and fonts.gstatic.com, and PapaParse from cdnjs.cloudflare.com.</dd>
+<dt>Storage</dt><dd>The bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.</dd>
+<dt>Limits</dt><dd>No server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in <code>js/core/config.js</code>.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-28">2026-11-28</time>. <code>tests/parser.test.html</code> passes 111 of 111 in headless Chromium.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside headless Chromium.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/lx-parser">datakid/lx-parser</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="contact-flow"><a href="https://github.com/datakid/contact-flow">Contact Flow</a> <span class="host">github.com/datakid/contact-flow</span></h2>
+<p class="what">Android app that imports and exports phone contacts as vCard, CSV, Excel, Numbers and JSON, with fuzzy search in English, Arabic and Chinese.</p>
+<dl>
+<dt>Network</dt><dd>None. No internet permission is declared, and the app makes no network calls.</dd>
+<dt>Permissions</dt><dd>Read and write contacts. The full edition also reads the call log, only when the Calls tab opens; the lite edition has no call log access.</dd>
+<dt>Storage</dt><dd>The Files library, the undo journal, tags and ignored numbers, on the phone. They are excluded from Google Drive backup.</dd>
+<dt>Limits</dt><dd>An old <code>.xls</code>, a PDF, an image, an empty file and a sheet with no phone or email column are explained, not imported. <code>.numbers</code> is exported as a spreadsheet that Numbers opens, because Apple's native format is undocumented. Reinstalling or restoring a backup starts with an empty library; Move my data exports contacts, tags and ignored numbers in one file.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-14">2026-11-14</time>. The CI run on the current commit passed <code>tool/verify.sh</code>: formatting, <code>flutter analyze --fatal-infos</code>, and <code>flutter test</code> including the performance tests.</dd>
+<dt class="gap">Not checked</dt><dd>The error screen on a device. A run outside CI.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/contact-flow">datakid/contact-flow</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="ps-tools"><a href="https://github.com/datakid/ps-tools-">PS Tools</a> <span class="host">github.com/datakid/ps-tools-</span></h2>
+<p class="what">Windows program, one <code>.exe</code> with no installer, that adds actions to the Explorer right-click menu.</p>
+<dl>
+<dt>Network</dt><dd>Only from actions the user starts. The download-link action fetches the copied address. There is no background process.</dd>
+<dt>Storage</dt><dd><code>%LOCALAPPDATA%\PSTools\</code> holds settings, run history, undo data and the actions folder. Registry keys under <code>HKCU\Software\Classes</code> hold the menu, and the Explorer hidden-files and extensions values change only if used.</dd>
+<dt>Limits</dt><dd>Windows only. The <code>.exe</code> is not code-signed, so SmartScreen may warn on first run. Administrator actions show their script first and need UAC. Recipes chain only actions that finish without a window or a question.</dd>
+<dt>Checked</dt><dd><time datetime="2026-11-30">2026-11-30</time>. The CI run on the current commit passed every step: the build with the .NET Framework compiler, the self-test, the action tests with golden files, the PowerShell 5.1 parse checks, the UI Automation scenarios, the visual diff and the footprint check.</dd>
+<dt class="gap">Not checked</dt><dd>A run outside CI.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/ps-tools-">datakid/ps-tools-</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="draw"><a href="https://draw-gold.vercel.app">Draw</a> <span class="host">draw-gold.vercel.app</span></h2>
+<p class="what">Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dashboard.</p>
+<dl>
+<dt>Network</dt><dd>The libraries are bundled. One that fails to load is fetched from cdn.jsdelivr.net.</dd>
+<dt>Storage</dt><dd>The loaded dataset in IndexedDB. The dashboard, saved views and remembered formulas in localStorage.</dd>
+<dt>Limits</dt><dd>A share link holds the data in the URL when it is under about 120 KB, and the charts only above that. Column names cannot contain <code>[</code> or <code>]</code>. Columns that are not formulas cannot be renamed.</dd>
+<dt class="gap">Checked</dt><dd>Nothing. The repository has no tests.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/draw">datakid/draw</a></dd>
+</dl>
+</article>
+
+<article class="tool">
+<h2 id="perfect-cell"><a href="https://github.com/datakid/perfect-cell">Perfect Cell</a> <span class="host">github.com/datakid/perfect-cell</span></h2>
+<p class="what">Offline, single-file solver for equations, goals and limits written as plain lines.</p>
+<dl>
+<dt>Network</dt><dd>None stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.</dd>
+<dt>Storage</dt><dd>The original editor keeps its data under the browser keys <code>pc.sheet</code>, <code>pc.prev</code>, <code>pc.theme</code> and <code>pc.skin</code>. The draft neither changes those keys nor migrates data, and its preview uses no browser storage.</dd>
+<dt>Limits</dt><dd>The <code>draft/</code> folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. <code>solveSheet</code> needs Node 20+. Known gaps: <code>x(y+1)</code> is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing <code>0</code>, and root bounds must be dyadic, so <code>x between 0.1 and 2</code> is unsupported.</dd>
+<dt class="gap">Checked</dt><dd>Nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run, and nothing was deployed.</dd>
+<dt>Source</dt><dd><a href="https://github.com/datakid/perfect-cell">datakid/perfect-cell</a></dd>
+</dl>
+</article>
+
+<footer>
+<p>The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.</p>
+<p><a href="https://github.com/datakid?tab=repositories">All repositories</a> · Second account: <a href="https://github.com/nickburser122">nickburser122</a></p>
+</footer>
+</main>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+var cv=document.getElementById('field'),cx=cv.getContext('2d');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var dm=matchMedia('(prefers-color-scheme: dark)');
+var IDLE=true;
+var W=0,H=0,bars=[],C={},R=110;
+var px=0,py=0,lx=0,ly=0,glow=0,active=false,running=false,seen=true,placed=false;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function clamp(v){return v<0?0:v>1?1:v}
+function palette(){
+var s=getComputedStyle(document.documentElement);
+function g(n){return s.getPropertyValue(n).trim()}
+C={bar:g('--bar'),ink:g('--ink'),acc:g('--acc')};
+}
+function pill(x,y,w,h){
+var r=h/2;
+cx.beginPath();
+cx.moveTo(x+r,y);
+cx.lineTo(x+w-r,y);
+cx.arc(x+w-r,y+r,r,-Math.PI/2,Math.PI/2);
+cx.lineTo(x+r,y+h);
+cx.arc(x+r,y+r,r,Math.PI/2,Math.PI*1.5);
+cx.closePath();
+cx.fill();
+}
+function build(){
+var dpr=Math.min(window.devicePixelRatio||1,2);
+W=cv.clientWidth;H=cv.clientHeight;
+if(!W||!H)return;
+cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+cx.setTransform(dpr,0,0,dpr,0,0);
+var small=W<480,pitch=small?58:86,cw=pitch-20,rp=small?24:30,h=7;
+var cols=Math.max(2,Math.floor((W-40)/pitch)),rows=Math.max(2,Math.floor((H-40)/rp));
+var x0=(W-cols*pitch)/2+(pitch-cw)/2,y0=(H-rows*rp)/2+(rp-h)/2;
+R=Math.max(80,Math.min(130,Math.min(W,H)*0.2));
+bars=[];
+for(var r=0;r<rows;r++){
+for(var c=0;c<cols;c++){
+bars.push({x:x0+c*pitch,y:y0+r*rp,ox:rnd(-1,1)*pitch*0.6,mw:rnd(cw*0.35,cw),w:cw,h:h,t:0,a:Math.random()<0.05});
+}
+}
+placed=false;
+draw();
+kick();
+}
+function draw(){
+cx.clearRect(0,0,W,H);
+if(glow>0.004){
+var g=cx.createRadialGradient(lx,ly,0,lx,ly,R*1.4);
+g.addColorStop(0,C.ink);
+g.addColorStop(1,'rgba(0,0,0,0)');
+cx.globalAlpha=0.06*glow;
+cx.fillStyle=g;
+cx.fillRect(0,0,W,H);
+}
+for(var i=0;i<bars.length;i++){
+var b=bars[i],e=b.t*b.t*(3-2*b.t);
+var x=b.x+b.ox*(1-e),w=b.mw+(b.w-b.mw)*e;
+if(b.a){
+cx.globalAlpha=0.35+0.65*e;
+cx.fillStyle=C.acc;
+pill(x,b.y,w,b.h);
+}else{
+cx.globalAlpha=0.22+0.3*e;
+cx.fillStyle=C.bar;
+pill(x,b.y,w,b.h);
+cx.globalAlpha=0.55*e*e;
+cx.fillStyle=C.ink;
+pill(x,b.y,w,b.h);
+}
+}
+cx.globalAlpha=1;
+}
+function frame(now){
+running=false;
+if(document.hidden||!seen||!W)return;
+var on=true,s=1,fx=0,fy=0;
+if(active){fx=px;fy=py}
+else if(rm){fx=W*0.58;fy=H*0.36}
+else if(IDLE){fx=W*(0.5+0.3*Math.sin(now*0.00019));fy=H*(0.5+0.33*Math.sin(now*0.00013+1.3));s=0.85}
+else{on=false}
+if(on){
+var q=(rm||!placed)?1:(active?0.35:0.03);
+lx+=(fx-lx)*q;ly+=(fy-ly)*q;placed=true;
+}
+var tgt=on?s:0,k=rm?1:0.16,moving=active||(on&&!rm);
+glow+=(tgt-glow)*(rm?1:0.12);
+if(Math.abs(tgt-glow)>0.004){moving=true}else{glow=tgt}
+for(var i=0;i<bars.length;i++){
+var b=bars[i],tg=0;
+if(on){
+var dx=b.x+b.w/2-lx,dy=b.y+b.h/2-ly;
+tg=clamp(1.2-Math.sqrt(dx*dx+dy*dy)/R)*s;
+}
+b.t+=(tg-b.t)*k;
+if(Math.abs(tg-b.t)>0.004){moving=true}else{b.t=tg}
+}
+draw();
+if(moving){running=true;requestAnimationFrame(frame)}
+}
+function kick(){
+if(!running){running=true;requestAnimationFrame(frame)}
+}
+function point(e){
+var r=cv.getBoundingClientRect(),y=e.clientY-r.top;
+if(y<0||y>r.height){off();return}
+px=Math.max(e.clientX-r.left,R*0.45);py=y;
+active=true;
+kick();
+}
+function off(){
+if(active){active=false;kick()}
+}
+addEventListener('pointermove',point);
+addEventListener('pointerdown',point);
+addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')off()});
+addEventListener('pointercancel',off);
+addEventListener('blur',off);
+document.addEventListener('mouseleave',off);
+document.addEventListener('focusin',function(e){
+var t=e.target;
+if(!t.matches||!t.matches(':focus-visible'))return;
+var r=cv.getBoundingClientRect(),b=t.getBoundingClientRect(),y=b.top+b.height/2-r.top;
+if(y<0||y>r.height)return;
+px=R*0.45;py=y;active=true;kick();
+});
+document.addEventListener('focusout',off);
+document.addEventListener('visibilitychange',kick);
+new IntersectionObserver(function(en){seen=en[en.length-1].isIntersecting;kick()}).observe(cv);
+dm.addEventListener('change',function(){palette();draw()});
+new ResizeObserver(function(){palette();build()}).observe(cv);
+palette();
+})();
+</script>
+</body>
+</html>

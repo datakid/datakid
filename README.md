@@ -1,188 +1,156 @@
-# Tools for messy data
+<a href="https://datakid.github.io/datakid/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/grid-dark.svg">
+<img src="assets/grid-light.svg" alt="A grid of bars, one patch of them aligned." width="100%">
+</picture>
+</a>
 
-Tools for data that arrives in bad shape: spreadsheets with the header on the wrong row, Arabic and English in the same column, pack sizes written inside item names, tables pasted from a web page. Each entry states what the tool does, what it does not do, and how far it has been checked.
+Tools for spreadsheets, text and files. Most run in the browser; Contact Flow is an Android app and PS Tools a Windows program. None sends the contents of a file to a server.
 
-[Featured](#featured) · [More tools](#more-tools) · [The rest](#the-rest) · [How these are built](#how-these-are-built) · [Elsewhere](#elsewhere)
+### [Quoin](https://power-query-manager.vercel.app)
 
-## Featured
+Opens an `.xlsx` or `.xlsm`, shows its Power Query and VBA, runs the queries, and saves a workbook that differs only where it was edited.
 
-### Quoin
+- Network: none. The Content Security Policy limits requests to the app's own origin.
+- Storage: the theme choice. A service worker caches the app for offline use.
+- Limits: VBA is shown and edited, never run. Of 545 entries in the M function library, 511 run in full, 2 in part, and 32 stop with an error. The data model is not read. `.xls`, `.xlsb` and password-protected workbooks are refused.
+- Checked 2026-11-28: 767 unit tests pass, 5 skipped. The DataMashup of three Excel-saved workbooks rebuilds byte for byte when nothing is edited.
+- Not checked: an edited workbook opened in Excel. Firefox. WebKit. A physical printer.
+- Source: [datakid/Quoin](https://github.com/datakid/Quoin)
 
-<a href="https://power-query-manager.vercel.app"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/quoin-dark.svg">
-<img src="assets/quoin-light.svg" alt="Quoin showing the M code of a query, its steps and the result grid" width="100%">
-</picture></a>
+### [Duckbench](https://duckbench2.vercel.app)
 
-Runs the Power Query inside an `.xlsx` or `.xlsm` in a browser tab: 511 of 545 library functions are fully supported. VBA is edited, never run.  
-`no network` `works offline` `tests in repo` · [Open](https://power-query-manager.vercel.app) · [Source](https://github.com/datakid/power-query-manager)
+Cleans, reshapes, joins and exports CSV, Excel, JSON and Parquet files, by visual steps or SQL.
 
-**Checked** (run 2026-11-16): 767 unit tests pass, 5 skipped. Three Excel-saved workbooks read and rebuild byte for byte when nothing is edited. Edited workbooks are accepted by `openpyxl` and a headless LibreOffice conversion. Query results for three Excel-authored workbooks match the tables Excel cached, apart from time-dependent columns.  
-**Not checked:** the 10 manual checks in real Excel, so an edited file is not confirmed to open in Excel. Firefox and WebKit. Printing.
+- Network: loads DuckDB-WASM and the Parquet libraries from cdn.jsdelivr.net. Opening an Excel file with DuckDB also loads its Excel extension from extensions.duckdb.org. No file data is sent.
+- Storage: the session and small files in IndexedDB. Preferences in localStorage. Large files as file handles in Chromium, or as copies in the browser's private storage in Firefox and Safari.
+- Limits: on a file opened with DuckDB, a step with no exact SQL translation runs on the first 1,000,000 rows and is marked `preview`. `.xls` and `.ods` are import only. A share link carries the steps, including column names and values typed into them.
+- Checked 2026-11-28: `tests.html` passes 148 of 148 in headless Chromium.
+- Not checked: `parity.html`, which compares the SQL translation with the JavaScript engine. A file over 1 GiB.
+- Source: [datakid/duckbench-2](https://github.com/datakid/duckbench-2)
 
-### Duckbench
+### [Weft](https://data-cleaner-coral.vercel.app)
 
-<a href="https://duckbench2.vercel.app"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/duckbench-dark.svg">
-<img src="assets/duckbench-light.svg" alt="Duckbench showing the ribbon of visual steps and a data grid with column profiles" width="100%">
-</picture></a>
+Turns pasted text or a file into a table, then cleans it in undoable steps that save as a recipe.
 
-Cleans, reshapes and joins CSV, Excel, JSON and Parquet files by visual steps or SQL. Files over 1 GiB open in DuckDB, and steps that cannot be translated to SQL then run on the first 1,000,000 rows.  
-`CDN on load` `calls extensions.duckdb.org` `tests in repo` · [Open](https://duckbench2.vercel.app) · [Source](https://github.com/datakid/duckbench)
+- Network: none. The Content Security Policy sets `connect-src 'none'`.
+- Storage: the recipe, saved recipes and settings. The data itself only when "Remember my data" is on, up to 50 MB.
+- Limits: the format is guessed by 16 detectors, and other readings are offered when the guess is wrong. Column filters reset when the page is reloaded. A formula is one line.
+- Checked 2026-11-28: `tests.html` passes 1,137 of 1,137 and `ui-test.html` passes 354 of 354 in headless Chromium.
+- Not checked: a run outside headless Chromium.
+- Source: [datakid/Weft](https://github.com/datakid/Weft)
 
-**Checked** (run 2026-11-16): `tests.html` passes 129 of 129 in headless Chromium. A step that ran on the first 1,000,000 rows carries a `preview` badge and a warning.  
-**Not checked:** `parity.html`, which compares the SQL translation with the JavaScript engine, was not run. A file over 1 GiB was not opened.
+### [Floe](https://polars-desktop-demo.vercel.app)
 
-### Weft
+Cleans and reshapes Excel, CSV, JSON, Parquet and Arrow files in replayable steps, and exports Excel, CSV, Parquet, Arrow or a Polars Python script.
 
-<a href="https://data-cleaner-coral.vercel.app"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/weft-dark.svg">
-<img src="assets/weft-light.svg" alt="Weft showing a pasted table next to suggested fixes for dates and duplicate rows" width="100%">
-</picture></a>
+- Network: none. The Content Security Policy limits requests to the app's own origin, and the libraries are bundled.
+- Storage: files in IndexedDB, or in the browser's private storage when large. File handles and recent files in IndexedDB. The project, theme and layout in localStorage.
+- Limits: previews of large CSVs decode only the first 4 MB. Integers above 2^53 are exact only when they arrive typed as integers, such as an int64 Parquet column. The `floe` command line runs on the built-in JavaScript engine; a native one is not built. The Content Security Policy allows `'unsafe-eval'` because Custom SQL steps use AlaSQL.
+- Checked 2026-11-29: `tests.html` passes 135 of 135, and `tests-ui.html` runs to its end with no failure, in headless Chromium.
+- Not checked: the desktop installers on a Windows PC. A real phone.
+- Source: [datakid/floe](https://github.com/datakid/floe)
 
-Turns pasted text or a file into a table, one undoable step at a time: 7 kinds of input, from CSV to server logs. When the format guess is wrong, other readings are offered.  
-`no network` `tests in repo` · [Open](https://data-cleaner-coral.vercel.app) · [Source](https://github.com/datakid/data-cleaner)
+### [Sluice](https://text-tools-kohl.vercel.app)
 
-**Checked** (run 2026-11-16): `tests.html` passes 1,127 of 1,127. The code registers 16 readers; the page lists 7 kinds of input.  
-**Not checked:** `ui-test.html` passed 309 of 313 in headless Chromium. The 4 failures are issue detection, the repeated-header fix, an amount filter and the pinned-column shadow; the cause has not been found. It has not been run in a desktop browser.
+Applies 110 text tools one at a time, or chained into a pipeline that can be saved and run again.
 
-## More tools
+- Network: none. The Content Security Policy limits requests to the app's own origin.
+- Storage: the input draft, saved workflows, run history, favourites and preferences.
+- Limits: text only. Input over 256 KB previews on a sample. No streaming for input above about 50 MB. The `script` step runs JavaScript written by the user, in a worker with network APIs removed.
+- Checked 2026-11-28: `tests.html` passes 291 of 291 and `e2e.html` passes 38 of 38 in headless Chromium.
+- Not checked: a run outside headless Chromium.
+- Source: [datakid/Sluice](https://github.com/datakid/Sluice)
 
-### Data, text and files
+### [Seam](https://seam-pink.vercel.app)
 
-**Sluice.** Chains 110 text tools into pipelines that can be saved and re-run. Text only, no binary formats.  
-`no network` `tests in repo` · [Open](https://text-tools-kohl.vercel.app) · [Source](https://github.com/datakid/text-tools)
+Repairs damaged `.docx`, `.xlsx` and `.pptx` files, and lists every change and every loss.
 
-**Nadir.** Optimisation solver: linear and integer models by simplex and branch and bound, nonlinear ones by ALM with L-BFGS or Differential Evolution. Nonlinear results are not proven global optima.  
-`no network` `works offline` `self-test page` · [Open](https://solver-clone.vercel.app) · [Source](https://github.com/datakid/solver-clone)
+- Network: none. The fonts and the one library are files in the repository.
+- Storage: the theme choice. No file contents.
+- Limits: password-protected, older binary (`.doc`, `.xls`, `.ppt`), PDF and RTF files are identified and explained, not repaired. "Repaired" means the output passed Seam's own structural checks. Up to 50 files of 200 MB each.
+- Checked 2026-11-28: the page at `/tests/` passes 243 of 243 in headless Chromium.
+- Not checked: a repaired file opened in Microsoft Office or LibreOffice. Firefox. Safari.
+- Source: [datakid/seam](https://github.com/datakid/seam)
 
-**Veritas Lens.** File forensics in the browser, including C2PA manifests. There is no trained classifier, so many generated images without tags report Inconclusive.  
-`CDN on load` `tests in repo` · [Open](https://pattern-recognition-sooty.vercel.app) · [Source](https://github.com/datakid/pattern-recognition-)
+### [Veritas Lens](https://pattern-recognition-sooty.vercel.app)
 
-### Pharmacy and insurance
+Checks files, text and number lists on the device: C2PA content credentials, a writing check, camera matching by sensor noise, and rules in number lists.
 
-**LX Parser.** Reads messy Arabic and English inventory sheets and detects headers and layout. All data stays in the browser, with no server and no sync.  
-`calls docs.google.com` `CDN on load` `tests in repo` · [Source](https://github.com/datakid/lx-parser)
+- Network: loads Google Fonts. Files are not uploaded.
+- Storage: the theme choice in localStorage.
+- Limits: it uses no trained model, so it misses many clean generated images that trained classifiers catch. C2PA revocation is not checked, and the trust list is a snapshot refreshed by hand. SynthID cannot be decoded in the browser. Rules are fitted on the first 1,000 values of a list or column and checked on all of them.
+- Checked 2026-11-29: `node tests/run.mjs` passes 143 of 143.
+- Not checked: `tests/patterns.html` in a browser.
+- Source: [datakid/pattern-recognition-](https://github.com/datakid/pattern-recognition-)
 
-<details>
-<summary>How LX Parser reads quantity cells: 17 cases</summary>
+### [Nadir](https://solver-clone.vercel.app)
 
-What [LX Parser](https://github.com/datakid/lx-parser) does with quantity cells typed by hand. Each row is a case in its test file, `tests/parser.test.js`; the full suite is 111 checks, 111 passed, 0 failed.
+Solves linear, integer and nonlinear optimisation models, with guided setup and sensitivity analysis.
 
-| Cell as typed | What it is | Read as | Status |
-| --- | --- | --- | --- |
-| `12` | plain number | 12 | read as is |
-| `١٢` | Arabic-Indic digits | 12 | read as is |
-| `۱۵` | Persian digits | 15 | read as is |
-| `1,234` | thousands comma | 1234 | read as is |
-| `1.234,5` | European format | 1234.5 | corrected |
-| `12,5` | decimal comma | 12.5 | corrected |
-| `٣٫٥` | Arabic decimal separator | 3.5 | corrected |
-| `5 علب` | trailing unit word | 5 | corrected |
-| `3+2` | tally sum | 5 | corrected |
-| `عشرة` | Arabic number word | 10 | corrected |
-| `x3` | multiplier | 3 | corrected |
-| `150 ج.م` | currency | 150 | corrected |
-| `10-12` | range takes the first | 10 | corrected |
-| `#REF!` | spreadsheet error | none | error, flagged |
-| `-` | dash | none | empty |
-| `لا يوجد` | "none" in Arabic | none | empty |
-| `abc` | garbage | none | unparseable |
+- Network: none. The code names no external host.
+- Storage: the current model, the model library, settings and custom presets in localStorage. A service worker caches the app for offline use.
+- Limits: the linear solver is single-threaded JavaScript, and about 10,000 rows takes seconds. Nonlinear results are not proven global optima. Sensitivity for integer models holds with the whole-number decisions fixed at their best values, and nonlinear results have no ranging. iOS cannot install the app from a web page directly.
+- Checked 2026-11-29: `engine-check.html` passes 52 of 52 in headless Chromium.
+- Not checked: `index.html?test`, the suite that includes the interface.
+- Source: [datakid/solver-clone](https://github.com/datakid/solver-clone)
 
-</details>
+### [LX Parser](https://lx-parser.vercel.app)
 
-**Lx Search.** Formulary lookup over 1,261 medications. The data is a built-in snapshot, and Refresh reads `data/formulary.json`.  
-`CDN on load` `works offline` `tests in repo` · [Open](https://lx-search-kappa.vercel.app) · [Source](https://github.com/datakid/lx-search-)
+Reads Arabic and English pharmacy inventory sheets: finds the header row and the layout, and repairs quantities typed by hand.
 
-**Alembic.** Pharmacy dashboard over one fixed Google Sheet, read as CSV. It has no file upload.  
-`calls docs.google.com` `CDN on load` `unverified` · [Open](https://dashboard2-iota.vercel.app) · [Source](https://github.com/datakid/dashboard2)
+- Network: fetches three published Google Sheets from docs.google.com, fonts from fonts.googleapis.com and fonts.gstatic.com, and PapaParse from cdnjs.cloudflare.com.
+- Storage: the bytes of each local file opened, a cache of each remote sheet, prices, pharmacies, alias rules, saved views, sync history and preferences.
+- Limits: no server and no sync; the data lives in one browser. The remote sheets and the default pharmacies are fixed in `js/core/config.js`.
+- Checked 2026-11-28: `tests/parser.test.html` passes 111 of 111 in headless Chromium.
+- Not checked: a run outside headless Chromium.
+- Source: [datakid/lx-parser](https://github.com/datakid/lx-parser)
 
-### Android and Windows
+### [Contact Flow](https://github.com/datakid/contact-flow)
 
-**Tacit.** Keyboard-first Android launcher with Arabic-aware search. Nothing has been measured on a real phone.  
-`Android` `no network` `tests in repo` · [Source](https://github.com/datakid/tacit)
+Android app that imports and exports phone contacts as vCard, CSV, Excel, Numbers and JSON, with fuzzy search in English, Arabic and Chinese.
 
-**PS Tools.** Windows right-click toolkit in one exe, with no installer. Administrator actions show their script first and need UAC, and the download-link action fetches the copied address.  
-`Windows` `tests in repo` · [Source](https://github.com/datakid/ps-tools-)
+- Network: none. No internet permission is declared, and the app makes no network calls.
+- Permissions: read and write contacts. The full edition also reads the call log, only when the Calls tab opens; the lite edition has no call log access.
+- Storage: the Files library, the undo journal, tags and ignored numbers, on the phone. They are excluded from Google Drive backup.
+- Limits: an old `.xls`, a PDF, an image, an empty file and a sheet with no phone or email column are explained, not imported. `.numbers` is exported as a spreadsheet that Numbers opens, because Apple's native format is undocumented. Reinstalling or restoring a backup starts with an empty library; Move my data exports contacts, tags and ignored numbers in one file.
+- Checked 2026-11-14: the CI run on the current commit passed `tool/verify.sh`: formatting, `flutter analyze --fatal-infos`, and `flutter test` including the performance tests.
+- Not checked: the error screen on a device. A run outside CI.
+- Source: [datakid/contact-flow](https://github.com/datakid/contact-flow)
 
-**Contact Flow.** Contact import and export for Android, with search in Arabic, English and Chinese. `.numbers` is exported as a spreadsheet.  
-`Android` `no network` `tests in repo` · [Source](https://github.com/datakid/contact-flow)
+### [PS Tools](https://github.com/datakid/ps-tools-)
 
-## The rest
+Windows program, one `.exe` with no installer, that adds actions to the Explorer right-click menu.
 
-<details>
-<summary>23 more, by group</summary>
+- Network: only from actions the user starts. The download-link action fetches the copied address. There is no background process.
+- Storage: `%LOCALAPPDATA%\PSTools\` holds settings, run history, undo data and the actions folder. Registry keys under `HKCU\Software\Classes` hold the menu, and the Explorer hidden-files and extensions values change only if used.
+- Limits: Windows only. The `.exe` is not code-signed, so SmartScreen may warn on first run. Administrator actions show their script first and need UAC. Recipes chain only actions that finish without a window or a question.
+- Checked 2026-11-30: the CI run on the current commit passed every step: the build with the .NET Framework compiler, the self-test, the action tests with golden files, the PowerShell 5.1 parse checks, the UI Automation scenarios, the visual diff and the footprint check.
+- Not checked: a run outside CI.
+- Source: [datakid/ps-tools-](https://github.com/datakid/ps-tools-)
 
-### Pharmacy and insurance
+### [Draw](https://draw-gold.vercel.app)
 
-| Tool | What it does, and its limit | Checked and network |
-| --- | --- | --- |
-| [LX Search 5.5](https://github.com/datakid/newlist) | Medicine search with a pricing calculator for several models. The tray holds at most 30 calculations. | `CDN on load` `self-test page` |
-| [Lx Search F4](https://github.com/datakid/searchbar) | Lookup over 1,106 medication records in one file. Two Acetyl Salicylic Acid variants still match weakly when spelled phonetically. | `CDN on load` `unverified` |
-| [Tally](https://github.com/datakid/slippery-form-2.2) | External-tickets report tool with two entry flows, casual and typist. There is no cloud sync or multi-device sharing. | `no network` `works offline` `tests in repo` |
-| [Daftar](https://github.com/datakid/daftar) | Ledger reports from dispensing sheets in Excel or CSV, printed onto A4 forms. Inline cell editing is not built. | `no network` `self-test page` |
-| [Monthly drug-group statement](https://github.com/datakid/finalapp) | Monthly drug-group totals by category, with bulk file upload. Submission uses `no-cors`, so receipt is never confirmed. | `calls workers.dev` `CDN on load` `tests in repo` |
-| [Dashboard Arena](https://github.com/datakid/dashboard-yearly) | Superseded by Alembic. Reads one fixed Google Sheet as CSV. | `calls docs.google.com` `CDN on load` `unverified` |
-| [Drug protocols](https://github.com/datakid/experimental) | 59 drug entries with search. The page states that its content is AI-generated and not for actual use. | `CDN on load` `unverified` |
+Charts a CSV, XLSX, JSON or Parquet file, and arranges up to 12 charts as a dashboard.
 
-### Data and files
+- Network: the libraries are bundled. One that fails to load is fetched from cdn.jsdelivr.net.
+- Storage: the loaded dataset in IndexedDB. The dashboard, saved views and remembered formulas in localStorage.
+- Limits: a share link holds the data in the URL when it is under about 120 KB, and the charts only above that. Column names cannot contain `[` or `]`. Columns that are not formulas cannot be renamed.
+- Checked: nothing. The repository has no tests.
+- Source: [datakid/draw](https://github.com/datakid/draw)
 
-| Tool | What it does, and its limit | Checked and network |
-| --- | --- | --- |
-| [Floe](https://github.com/datakid/polars-desktop-demo) | Data preparation for web and desktop, with Parquet read by row group. The native Rust command line is not built; the `floe` CLI runs on the JS engine. | `no network` `works offline` `tests in repo` |
-| [bugvert](https://github.com/datakid/bugvert) | Unit and price converter for messy pharmacy and inventory sheets. Choosing which sheets to merge is not built. | `CDN on load` `unverified` |
-| [Draw](https://github.com/datakid/draw) | Charts from a CSV, XLSX, Parquet or JSON file. Column names cannot contain `[` or `]`. | `CDN on load` `unverified` |
-| [Rubric](https://github.com/datakid/ranking-builder-demo) | Weighted ranking workbench with 12 value functions and 4 weighting methods. It ranks from the criteria and weights entered and shows how close the ranking is to flipping. | `no network` `unverified` |
-| [Harvest Studio](https://github.com/datakid/harvest-studio) | Harvests favicons, traces glyphs and exports icon sets for LinkExpress. Blocked pages are reported as blocked and not converted. | `calls its fetch proxy` `tests in repo` |
-| [Duckbench for Windows](https://github.com/datakid/duckbench-tauri-demo) | Duckbench on Tauri 2 and DuckDB. The release workflow does not sign installers or publish `latest.json`. | `Windows` `unverified` |
+### [Perfect Cell](https://github.com/datakid/perfect-cell)
 
-### Launchers and workspace
+Offline, single-file solver for equations, goals and limits written as plain lines.
 
-| Tool | What it does, and its limit | Checked and network |
-| --- | --- | --- |
-| [LinkExpress](https://github.com/datakid/app-launcher) | Bilingual launchpad driven by `links.json`. Icons that are not bundled are fetched from jsDelivr. | `calls cdn.jsdelivr.net` `works offline` `unverified` |
-| [Fihrist](https://github.com/datakid/alt-app-lanucher) | Keyboard-first index of the tools above. It lists only the tools in `fihrist.json`. | `CDN on load` `works offline` `tests in repo` |
-| [Lx Workspace](https://github.com/datakid/Desktop) | Window manager, command palette and dock for 7 tools. The tool list is fixed in `index.html`. | `calls each tool's site` `works offline` `unverified` |
+- Network: none stated. The original sheet opens from disk or as a static page; the draft preview is served from the project directory over local HTTP.
+- Storage: the original editor keeps its data under the browser keys `pc.sheet`, `pc.prev`, `pc.theme` and `pc.skin`. The draft neither changes those keys nor migrates data, and its preview uses no browser storage.
+- Limits: the `draft/` folder is an untested, unintegrated implementation handoff, not a release branch. The preview page does not read or write saved sheets and is not the final disk build or PWA. `solveSheet` needs Node 20+. Known gaps: `x(y+1)` is read as a call to an unknown function, a name that appears only on a display line becomes an unknown showing `0`, and root bounds must be dyadic, so `x between 0.1 and 2` is unsupported.
+- Checked: nothing. The review pass was a read-only code review with focused fixes; no tests or phase gates were run, and nothing was deployed.
+- Source: [datakid/perfect-cell](https://github.com/datakid/perfect-cell)
 
-### Utilities and reference
+---
 
-| Tool | What it does, and its limit | Checked and network |
-| --- | --- | --- |
-| [Raqam](https://github.com/datakid/lx-id) | Egyptian national ID, retirement and date toolkit. The check digit algorithm is not public, so the checksum shown is a heuristic. | `CDN on load` `works offline` `tests in repo` |
-| [gitlink](https://github.com/datakid/gitlink) | Maps a GitHub account's follow graph: mutuals, followers, following, fans. Hidden or suspended accounts can leave lists shorter than the profile counts. | `calls api.github.com` `tests in repo` |
-| [Survival Mirror](https://github.com/datakid/survival-mirror) | Population survival curves from age, sex, country and lifestyle answers. Death rates are held at today's values. | `no network` `unverified` |
-| [Pillbug](https://github.com/datakid/Pillbug) | Pharmacy inventory demo with no backend. Data lives in `localStorage` in one browser. | `CDN on load` `tests in repo` |
-| [Qisma](https://github.com/datakid/shareholders) | Fair distribution of incentive pools to the piastre, in Arabic. Review rows are built eagerly, so the first render at 1M+ rows allocates a row object per row. | `CDN on load` `works offline` `self-test page` |
-| [Pandas and Polars tutorial](https://github.com/datakid/pandas-polars-basic-tutorial) | 21 sections of paired code for Pandas 3.0 and Polars 1.42. The code is shown, not run. | `CDN on load` `unverified` |
-| [Contact Flow Web](https://github.com/datakid/contact-flow-web) | Contact manager in the browser: SQLite on the Origin Private File System, export in 5 formats, Arabic and Chinese search. There is no sync, and clearing site data deletes the contacts. | `no network` `works offline` `tests in repo` |
+The code is written with AI models. The Checked and Not checked lines state how far each tool was verified.
 
-
-</details>
-
-## How these are built
-
-The code in these repositories is written with AI models. Each entry states how far its tool has been checked, as one of `tests in repo`, `self-test page`, `manual checks` or `unverified`.
-
-**Records.** Quoin keeps three files in `docs/`: `QUOIN_SPEC.md`, the specification it follows; `decisions.md`, each place the build differs from it, with the reason; and `observations.md`, what has been checked against real Excel and what is still waiting. Weft and Duckbench keep a `CHANGELOG.md`. The other tools have no such records.
-
-**Counts.** Of the 35 tools listed here, 19 are `tests in repo`, 4 are `self-test page`, 0 are `manual checks` and 12 are `unverified`.
-
-<details>
-<summary>Tag legend</summary>
-
-| Tag | Meaning |
-| --- | --- |
-| `no network` | Makes no network requests. |
-| `CDN on load` | Loads fonts or libraries from a CDN. |
-| `calls <host>` | Requests that host. |
-| `works offline` | Caches the app with a service worker. |
-| `Windows` `Android` | Not a web page: an app for that system. |
-| `tests in repo` | A test command or page exists. |
-| `self-test page` | The app runs its own checks. |
-| `manual checks` | Set only by the owner. |
-| `unverified` | No tests were found. |
-
-</details>
-
-## Elsewhere
-
-More tools are on the alternate account, [nickburser122](https://github.com/nickburser122). Forks in this account (tacit, roi-calculator, entity-tracker, To-Do) come from that account. winget-pkgs is an upstream fork.
+[All repositories](https://github.com/datakid?tab=repositories) · Second account: [nickburser122](https://github.com/nickburser122)
